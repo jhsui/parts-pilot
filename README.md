@@ -42,7 +42,7 @@ flowchart LR
 
 ## Running it
 
-Requires Python 3.9+.
+Requires Python 3.9+ (CI tests 3.10 and 3.12; 3.10+ recommended, since 3.9 is past end of life).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
