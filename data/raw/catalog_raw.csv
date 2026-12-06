@@ -1,0 +1,59 @@
+sku,name,part_type,position,material,price,make,model,year_start,year_end
+NB-P1007,Ceramic Front Brake Pads - Honda Civic,pads,F,ceramic,64.99,Honda,Civic,2016,2021
+NB-P1014,Semi-Metallic Front Brake Pads - Honda Civic,pads,front,semi-metallic,54.99,  honda ,Civic,2016,2021
+NB-P1021,Ceramic Rear Brake Pads - Honda Civic,pads,rear,ceramic,$59.99,Honda,Civic,2016,2021
+NB-R1028,Drilled & Slotted Front Brake Rotors (pair) - Honda Civic,rotors,front,drilled & slotted,129.99,HONDA,Civic,2016,2021
+NB-R1035,Drilled & Slotted Rear Brake Rotors (pair) - Honda Civic,Rotor,rear,drilled & slotted,119.99,Honda,Civic,2016,2021
+NB-P1042,Ceramic Front Brake Pads - Toyota Corolla,pads,front,ceramic,64.99 CAD,Toyota,Corolla,2014,2019
+NB-P1049,Semi-Metallic Front Brake Pads - Toyota Corolla,pads,front,semi-metallic,54.99,Toyota,Corolla,2014,2019
+NB-P1056,Ceramic Rear Brake Pads - Toyota Corolla,pads,rear,ceramic,59.99,Toyota,Corolla,2014,2019
+NB-R1063,Drilled & Slotted Front Brake Rotors (pair) - Toyota Corolla,rotors,F,drilled & slotted,129.99,Toyota,Corolla,2014,2019
+NB-R1070,Drilled & Slotted Rear Brake Rotors (pair) - Toyota Corolla,rotors,rear,drilled & slotted,$119.99,Toyota,Corolla,2014,2019
+NB-R1035,Drilled & Slotted Rear Brake Rotors (pair) - Honda Civic,Rotor,rear,drilled & slotted,119.99,Honda,Civic,2016,2021
+NB-P1077,Ceramic Front Brake Pads - Toyota RAV4,Brake Pad,front,ceramic,64.99,  toyota ,RAV4,2019,2024
+NB-P1084,Semi-Metallic Front Brake Pads - Toyota RAV4,pads,front,semi-metallic,54.99,Toyota,RAV4,2019,2024
+NB-P1091,Ceramic Rear Brake Pads - Toyota RAV4,pads,rear,ceramic,59.99,Toyota,RAV4,2019,2024
+NB-R1098,Drilled & Slotted Front Brake Rotors (pair) - Toyota RAV4,rotors,front,drilled & slotted,129.99,Toyota,RAV4,2019,2024
+NB-R1105,Drilled & Slotted Rear Brake Rotors (pair) - Toyota RAV4,rotors,rear,drilled & slotted,119.99,TOYOTA,RAV4,2019,2024
+NB-P1112,Ceramic Front Brake Pads - Ford F-150,pads,front,ceramic,87.74,Ford,F-150,2015,2020
+NB-P1119,Semi-Metallic Front Brake Pads - Ford F-150,Brake Pad,F,semi-metallic,$74.24,Ford,F-150,2015,2020
+NB-P1126,Ceramic Rear Brake Pads - Ford F-150,pads,rear,ceramic,80.99,Ford,F-150,2020,2015
+NB-R1133,Drilled & Slotted Front Brake Rotors (pair) - Ford F-150,rotors,front,drilled & slotted,175.49 CAD,Ford,F-150,2015,2020
+NB-R1140,Drilled & Slotted Rear Brake Rotors (pair) - Ford F-150,rotors,rear,drilled & slotted,161.99,  ford ,F-150,2015,2020
+NB-P1147,Ceramic Front Brake Pads - Honda CR-V,pads,front,ceramic,64.99,Honda,CR-V,2017,2022
+NB-P1154,Semi-Metallic Front Brake Pads - Honda CR-V,pads,front,semi-metallic,54.99,Honda,CR-V,2017,2022
+NB-P1161,Ceramic Rear Brake Pads - Honda CR-V,Brake Pad,rear,ceramic,59.99,Honda,CR-V,2017,2022
+NB-R1168,Drilled & Slotted Front Brake Rotors (pair) - Honda CR-V,rotors,front,drilled & slotted,$129.99,Honda,CR-V,2017,2022
+NB-R1140,Drilled & Slotted Rear Brake Rotors (pair) - Ford F-150,rotors,rear,drilled & slotted,161.99,  ford ,F-150,2015,2020
+NB-R1175,Drilled & Slotted Rear Brake Rotors (pair) - Honda CR-V,rotors,R,drilled & slotted,119.99,Honda,CR-V,2017,2022
+NB-P1182,Ceramic Front Brake Pads - Mazda Mazda3,pads,front,ceramic,64.99,MAZDA,Mazda3,2019,2024
+NB-P1189,Semi-Metallic Front Brake Pads - Mazda Mazda3,pads,front,semi-metallic,54.99,Mazda,Mazda3,2019,2024
+NB-P1196,Ceramic Rear Brake Pads - Mazda Mazda3,pads,rear,ceramic,59.99,Mazda,Mazda3,2019,2024
+NB-R1203,Drilled & Slotted Front Brake Rotors (pair) - Mazda Mazda3,Rotor,front,drilled & slotted,129.99,  mazda ,Mazda3,2019,2024
+NB-R1210,Drilled & Slotted Rear Brake Rotors (pair) - Mazda Mazda3,rotors,rear,drilled & slotted,119.99,Mazda,Mazda3,2019,2024
+NB-P1217,Ceramic Front Brake Pads - Hyundai Elantra,pads,front,ceramic,$64.99,Hyundai,Elantra,2017,2020
+NB-P1224,Semi-Metallic Front Brake Pads - Hyundai Elantra,pads,front,semi-metallic,54.99 CAD,Hyundai,Elantra,2017,2020
+NB-P1231,Ceramic Rear Brake Pads - Hyundai Elantra,pads,R,ceramic,59.99,Hyundai,Elantra,2017,2020
+NB-R1238,Drilled & Slotted Front Brake Rotors (pair) - Hyundai Elantra,rotors,front,drilled & slotted,129.99,Hyundai,Elantra,2017,2020
+NB-R1245,Drilled & Slotted Rear Brake Rotors (pair) - Hyundai Elantra,Rotor,rear,drilled & slotted,119.99,Hyundai,Elantra,2017,2020
+NB-P1252,Ceramic Front Brake Pads - Chevrolet Silverado 1500,pads,front,ceramic,87.74,Chevrolet,Silverado 1500,2014,2018
+NB-P1259,Semi-Metallic Front Brake Pads - Chevrolet Silverado 1500,pads,front,semi-metallic,74.24,CHEVROLET,Silverado 1500,2014,2018
+NB-P1266,Ceramic Rear Brake Pads - Chevrolet Silverado 1500,pads,rear,ceramic,$80.99,  chevrolet ,Silverado 1500,2014,2018
+NB-R1273,Drilled & Slotted Front Brake Rotors (pair) - Chevrolet Silverado 1500,rotors,front,drilled & slotted,175.49,Chevrolet,Silverado 1500,2014,2018
+NB-R1280,Drilled & Slotted Rear Brake Rotors (pair) - Chevrolet Silverado 1500,rotors,rear,drilled & slotted,161.99,Chevrolet,Silverado 1500,2014,2018
+NB-P1287,Ceramic Front Brake Pads - Nissan Rogue,Brake Pad,F,ceramic,64.99,Nissan,Rogue,2014,2020
+NB-P1294,Semi-Metallic Front Brake Pads - Nissan Rogue,pads,front,semi-metallic,54.99,Nissan,Rogue,2014,2020
+NB-P1301,Ceramic Rear Brake Pads - Nissan Rogue,pads,rear,ceramic,59.99,Nissan,Rogue,2014,2020
+NB-R1308,Drilled & Slotted Front Brake Rotors (pair) - Nissan Rogue,rotors,front,drilled & slotted,129.99,Nissan,Rogue,2014,2020
+NB-R1315,Drilled & Slotted Rear Brake Rotors (pair) - Nissan Rogue,rotors,rear,drilled & slotted,$119.99 CAD,Nissan,Rogue,2014,2020
+NB-P1322,Ceramic Front Brake Pads - Tesla Model 3,pads,front,ceramic,64.99,Tesla,Model 3,2017,2023
+NB-P1329,Semi-Metallic Front Brake Pads - Tesla Model 3,Brake Pad,front,semi-metallic,54.99,  tesla ,Model 3,2017,2023
+NB-P1336,Ceramic Rear Brake Pads - Tesla Model 3,pads,rear,ceramic,59.99,TESLA,Model 3,2017,2023
+NB-R1343,Drilled & Slotted Front Brake Rotors (pair) - Tesla Model 3,rotors,F,drilled & slotted,129.99,Tesla,Model 3,2017,2023
+NB-R1350,Drilled & Slotted Rear Brake Rotors (pair) - Tesla Model 3,rotors,rear,drilled & slotted,119.99,Tesla,Model 3,2017,2023
+NB-P1224,Semi-Metallic Front Brake Pads - Hyundai Elantra,pads,front,semi-metallic,54.99 CAD,Hyundai,Elantra,2017,2020
+,Mystery pad,pads,front,ceramic,64.99,Honda,Civic,2016,2021
+NB-P9999,Ceramic Rear Brake Pads - Honda Civic,pads,rear,ceramic,call for price,Honda,Civic,2016,2021
+NB-P9998,Ceramic Front Brake Pads - Toyota Corolla,caliper,front,ceramic,64.99,Toyota,Corolla,2014,2019
+NB-P1049,Semi-Metallic Front Brake Pads - Toyota Corolla,pads,front,semi-metallic,999.00,Toyota,Corolla,2014,2019
+NB-P1007,Ceramic Front Brake Pads - Honda Civic,pads,front,ceramic,64.99,Honda,Civic,2022,2023

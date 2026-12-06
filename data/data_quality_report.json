@@ -1,0 +1,54 @@
+{
+  "catalog_rows_read": 58,
+  "inventory_rows_read": 202,
+  "parts_loaded": 50,
+  "fitments_loaded": 51,
+  "inventory_rows_loaded": 199,
+  "duplicates_removed": 3,
+  "fixes": {
+    "make_model_spelling": 12,
+    "negative_qty_set_to_zero": 1,
+    "part_type_alias": 9,
+    "position_alias": 7,
+    "price_format": 11,
+    "qty_whitespace": 1,
+    "warehouse_spelling": 1,
+    "year_range_swapped": 1
+  },
+  "rejected": [
+    {
+      "file": "catalog_raw.csv",
+      "line": 55,
+      "sku": "",
+      "reason": "missing SKU"
+    },
+    {
+      "file": "catalog_raw.csv",
+      "line": 56,
+      "sku": "NB-P9999",
+      "reason": "invalid price 'call for price'"
+    },
+    {
+      "file": "catalog_raw.csv",
+      "line": 57,
+      "sku": "NB-P9998",
+      "reason": "unknown part_type 'caliper'"
+    },
+    {
+      "file": "inventory_raw.csv",
+      "line": 202,
+      "sku": "NB-P0000",
+      "reason": "SKU not in catalog"
+    },
+    {
+      "file": "inventory_raw.csv",
+      "line": 203,
+      "sku": "NB-P1014",
+      "reason": "quantity 'lots' is not a whole number"
+    }
+  ],
+  "conflicts": [
+    "line 58: NB-P1049 conflicts with an earlier row (price 54.99 vs 999.0); kept the earlier row",
+    "inventory line 13: second row for NB-P1021 at Toronto, ON; kept the first"
+  ]
+}

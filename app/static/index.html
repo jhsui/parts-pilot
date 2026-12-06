@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartsPilot</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
+    --accent: #b3261e; --accent-ink: #ffffff; --warn-bg: #fff4e5; --warn-ink: #8a4b00;
+    --ok-bg: #eaf5ec; --ok-ink: #1e6b34; --code: #f1f1ed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { padding: 20px 24px 0; max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  nav { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--muted);
+               cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  main { max-width: 920px; margin: 0 auto; padding: 20px 24px 48px; }
+  section[hidden] { display: none; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 12px;
+          font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .chip:hover { border-color: var(--muted); }
+  #log { display: flex; flex-direction: column; gap: 12px; min-height: 120px; margin-bottom: 12px; }
+  .msg { padding: 10px 14px; border-radius: 10px; max-width: 85%; }
+  .msg .text { white-space: pre-wrap; }
+  .badges { margin-top: 4px; }
+  .msg.user { align-self: flex-end; background: var(--ink); color: #fff; }
+  .msg.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin: 6px 6px 0 0; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  details { margin-top: 8px; font-size: 13px; }
+  details pre { background: var(--code); padding: 8px; border-radius: 6px; overflow-wrap: anywhere; white-space: pre-wrap;
+                max-height: 260px; }
+  form.row { display: flex; gap: 8px; }
+  input, textarea, select { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+                            background: #fff; color: var(--ink); }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  form.row input { flex: 1; }
+  textarea { width: 100%; min-height: 180px; resize: vertical; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px;
+                   padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:disabled { opacity: 0.5; cursor: wait; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .kv { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; margin-top: 12px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .error { color: var(--accent); margin-top: 8px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PartsPilot</h1>
+  <p>AI support assistant for Northline Brake Supply, a fictional brake parts store. Sample data only.</p>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="chat">Assistant</button>
+    <button role="tab" aria-selected="false" data-tab="triage">Ticket triage</button>
+    <button role="tab" aria-selected="false" data-tab="catalog">Catalog lookup</button>
+  </nav>
+</header>
+
+<main>
+  <section id="chat">
+    <div class="chips" id="chat-examples"></div>
+    <div id="log"></div>
+    <form class="row" id="chat-form">
+      <input id="chat-input" placeholder="Ask about parts, stock, warranty, returns…" autocomplete="off" required>
+      <button class="primary" type="submit">Send</button>
+    </form>
+    <p class="note" id="llm-status"></p>
+  </section>
+
+  <section id="triage" hidden>
+    <div class="chips" id="triage-examples"></div>
+    <div class="panel">
+      <textarea id="email" placeholder="Paste a customer email…"></textarea>
+      <div style="margin-top:8px"><button class="primary" id="triage-btn">Triage email</button></div>
+      <div id="triage-out"></div>
+    </div>
+  </section>
+
+  <section id="catalog" hidden>
+    <div class="panel">
+      <form id="catalog-form" class="grid">
+        <input name="year" type="number" placeholder="Year" value="2019" required>
+        <input name="make" placeholder="Make" value="Honda" required>
+        <input name="model" placeholder="Model" value="Civic" required>
+        <select name="part_type"><option value="">Pads and rotors</option><option>pads</option><option>rotors</option></select>
+        <select name="position"><option value="">Front and rear</option><option>front</option><option>rear</option></select>
+        <button class="primary" type="submit">Search</button>
+      </form>
+      <div id="catalog-out"></div>
+      <p class="note">Direct database search with no AI. Use it to check the assistant's answers.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.querySelectorAll("nav button").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b === btn));
+  document.querySelectorAll("main section").forEach((s) => (s.hidden = s.id !== btn.dataset.tab));
+}));
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.detail ? (typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail)) : res.statusText);
+  return body;
+}
+
+fetch("/health").then((r) => r.json()).then((h) => {
+  $("#llm-status").textContent = h.llm_configured
+    ? `Model: ${h.model}`
+    : "No API key set: the assistant and triage need ANTHROPIC_API_KEY in .env. Catalog lookup still works.";
+});
+
+// ---- chat ----
+const history = [];
+const chatExamples = [
+  "What front brake pads fit a 2019 Honda Civic, and are they in stock in Toronto?",
+  "Are my rotors covered if they warp after 6 months?",
+  "I hear grinding when I brake. What should I do?",
+  "Do you have pads for a 2018 Subaru Outback?",
+  "Can I return pads I already installed?",
+];
+chatExamples.forEach((q) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = q;
+  b.onclick = () => { $("#chat-input").value = q; $("#chat-form").requestSubmit(); };
+  $("#chat-examples").appendChild(b);
+});
+
+function addMsg(role, html) {
+  const div = document.createElement("div");
+  div.className = `msg ${role}`; div.innerHTML = html;
+  $("#log").appendChild(div); div.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+
+$("#chat-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#chat-input"); const message = input.value.trim(); if (!message) return;
+  const btn = e.target.querySelector("button"); btn.disabled = true; input.value = "";
+  addMsg("user", `<div class="text">${esc(message)}</div>`);
+  const pending = addMsg("bot", "<span class='meta'>Thinking…</span>");
+  try {
+    const r = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify({ message, history }) });
+    history.push({ role: "user", content: message }, { role: "assistant", content: r.answer });
+    let html = `<div class="text">${esc(r.answer)}</div><div class="badges">`;
+    html += r.warnings.length
+      ? r.warnings.map((w) => `<span class="badge warn">⚠ ${esc(w)}</span>`).join("")
+      : `<span class="badge ok">Grounding checks passed</span>`;
+    html += `</div>`;
+    if (r.tool_calls.length) {
+      html += `<details><summary>${r.tool_calls.length} tool call(s): ${r.tool_calls.map((t) => esc(t.name)).join(", ")}</summary>`
+           + r.tool_calls.map((t) => `<pre>${esc(t.name)}(${esc(JSON.stringify(t.input))})\n→ ${esc(JSON.stringify(t.output, null, 1))}</pre>`).join("")
+           + `</details>`;
+    }
+    html += `<div class="meta">${r.usage.api_calls} API call(s) · ${r.usage.input_tokens} in / ${r.usage.output_tokens} out tokens · ${(r.latency_ms / 1000).toFixed(1)} s</div>`;
+    pending.innerHTML = html;
+  } catch (err) {
+    pending.innerHTML = `<span class="error">${esc(err.message)}</span>`;
+  } finally { btn.disabled = false; input.focus(); }
+});
+
+// ---- triage ----
+const triageExamples = {
+  "Warranty claim": "Hi, I bought front rotors for my 2020 Toyota RAV4 (order ORD-482913) about 8 months ago and now the steering wheel shakes when I brake. I followed the break-in steps. Can you replace them?\n\nThanks, Priya",
+  "Safety issue": "my brakes are grinding really loud since yesterday and the pedal feels soft. 2016 civic. what pads do i need?? need them asap",
+  "Order status": "Hello, I ordered pads last Tuesday, order number ORD-501776, and the tracking hasn't updated. When will it arrive in Calgary?",
+};
+Object.entries(triageExamples).forEach(([label, text]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = label;
+  b.onclick = () => { $("#email").value = text; };
+  $("#triage-examples").appendChild(b);
+});
+
+$("#triage-btn").addEventListener("click", async () => {
+  const email = $("#email").value.trim(); if (!email) return;
+  const btn = $("#triage-btn"); btn.disabled = true;
+  $("#triage-out").innerHTML = "<p class='meta'>Working…</p>";
+  try {
+    const o = await api("/api/triage", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ email }) });
+    const r = o.result;
+    const rows = [["Intent", r.intent], ["Urgency", r.urgency], ["Order number", r.order_number ?? "—"],
+      ["Vehicle", [r.vehicle_year, r.vehicle_make, r.vehicle_model].filter(Boolean).join(" ") || "—"],
+      ["Safety concern", r.safety_concern ? "Yes" : "No"], ["Needs human review", r.needs_human_review ? "Yes" : "No"],
+      ["Summary", r.summary]];
+    $("#triage-out").innerHTML = `<div class="kv">${rows.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join("")}</div>`
+      + o.rule_overrides.map((n) => `<span class="badge warn">Rule applied: ${esc(n)}</span>`).join("")
+      + `<details><summary>Raw JSON</summary><pre>${esc(JSON.stringify(o, null, 2))}</pre></details>`;
+  } catch (err) {
+    $("#triage-out").innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  } finally { btn.disabled = false; }
+});
+
+// ---- catalog ----
+$("#catalog-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const params = new URLSearchParams([...new FormData(e.target)].filter(([, v]) => v));
+  try {
+    const r = await api(`/api/parts?${params}`);
+    $("#catalog-out").innerHTML = r.parts.length
+      ? `<table><tr><th>SKU</th><th>Part</th><th>Position</th><th>Material</th><th>Price (CAD)</th></tr>`
+        + r.parts.map((p) => `<tr><td>${esc(p.sku)}</td><td>${esc(p.name)}</td><td>${esc(p.position)}</td><td>${esc(p.material)}</td><td>${p.price_cad.toFixed(2)}</td></tr>`).join("")
+        + `</table>`
+      : `<p class="note">${esc(r.note)}</p>`;
+  } catch (err) {
+    $("#catalog-out").innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+evals/results/*.json
+!evals/results/.gitkeep
+.pytest_cache/
+.ruff_cache/
+.DS_Store
